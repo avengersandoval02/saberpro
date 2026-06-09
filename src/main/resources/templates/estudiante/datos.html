@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Mis Datos — SaberPro UTS</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span>🎓 SaberPro UTS</span></div>
+  <div class="navbar-user"><a th:href="@{/estudiante/dashboard}" class="btn-logout">← Inicio</a></div>
+</nav>
+<div class="container" style="max-width:600px;">
+  <div class="card">
+    <div class="card-header">👤 Mis Datos Personales</div>
+    <div style="text-align:center;font-size:3.5rem;margin-bottom:1rem;">🎓</div>
+    <div style="display:grid;gap:.75rem;">
+      <div style="display:flex;gap:.75rem;align-items:center;">
+        <span style="background:var(--rojo);color:white;padding:.35rem .75rem;border-radius:6px;font-size:.82rem;font-weight:700;min-width:110px;text-align:center;">📄 Documento</span>
+        <input class="form-control" readonly th:value="'CC ' + ${estudiante.numeroDocumento}"/>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;">
+        <span style="background:var(--rojo);color:white;padding:.35rem .75rem;border-radius:6px;font-size:.82rem;font-weight:700;min-width:110px;text-align:center;">👤 Nombre</span>
+        <input class="form-control" readonly th:value="${estudiante.nombreCompleto}"/>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;">
+        <span style="background:var(--rojo);color:white;padding:.35rem .75rem;border-radius:6px;font-size:.82rem;font-weight:700;min-width:110px;text-align:center;">✉ Correo</span>
+        <input class="form-control" readonly th:value="${estudiante.correo}"/>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;">
+        <span style="background:var(--rojo);color:white;padding:.35rem .75rem;border-radius:6px;font-size:.82rem;font-weight:700;min-width:110px;text-align:center;">📞 Teléfono</span>
+        <input class="form-control" readonly th:value="${estudiante.telefono ?: 'N/A'}"/>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;">
+        <span style="background:var(--rojo);color:white;padding:.35rem .75rem;border-radius:6px;font-size:.82rem;font-weight:700;min-width:110px;text-align:center;">🎓 Programa</span>
+        <input class="form-control" readonly th:value="${estudiante.programa}"/>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;">
+        <span style="background:var(--rojo);color:white;padding:.35rem .75rem;border-radius:6px;font-size:.82rem;font-weight:700;min-width:110px;text-align:center;">📚 Tipo</span>
+        <input class="form-control" readonly th:value="${estudiante.tipoPrograma}"/>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;">
+        <span style="background:var(--rojo);color:white;padding:.35rem .75rem;border-radius:6px;font-size:.82rem;font-weight:700;min-width:110px;text-align:center;">📅 Semestre</span>
+        <input class="form-control" readonly th:value="${estudiante.semestre}"/>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;">
+        <span style="background:var(--rojo);color:white;padding:.35rem .75rem;border-radius:6px;font-size:.82rem;font-weight:700;min-width:110px;text-align:center;"># Registro</span>
+        <input class="form-control" readonly th:value="${estudiante.numeroRegistro ?: 'N/A'}"/>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;">
+      <a th:href="@{/estudiante/dashboard}" class="btn btn-secondary">← Volver al Inicio</a>
+    </div>
+  </div>
+</div>
+<footer>SaberPro UTS © 2026</footer>
+</body>
+</html>

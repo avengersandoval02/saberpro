@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Panel Administrador — SaberPro UTS</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span>🎓 SaberPro UTS</span>
+  </div>
+  <div class="navbar-user">
+    <span>👤 Panel Administrador</span>
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+      <button type="submit" class="btn-logout">↩ Cerrar sesión</button>
+    </form>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Alertas -->
+  <div th:if="${success}" class="alert alert-success">✅ <span th:text="${success}"></span></div>
+  <div th:if="${error}"   class="alert alert-error">⚠ <span th:text="${error}"></span></div>
+
+  <!-- Formulario Crear Coordinador -->
+  <div class="card">
+    <div class="card-header">👥 Crear Nuevo Coordinador</div>
+
+    <form th:action="@{/admin/coordinador/crear}" method="post" th:object="${nuevoCoordinador}">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>📄 Tipo Documento</label>
+          <select class="form-control" name="tipoDocumento" required>
+            <option value="CC">Cédula de Ciudadanía</option>
+            <option value="CE">Cédula de Extranjería</option>
+            <option value="PA">Pasaporte</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label># Número Documento</label>
+          <input type="text" class="form-control" name="numeroDocumento" placeholder="Ej: 1098765432" required/>
+        </div>
+        <div class="form-group">
+          <label>👤 Primer Nombre</label>
+          <input type="text" class="form-control" name="primerNombre" required/>
+        </div>
+        <div class="form-group">
+          <label>👤 Segundo Nombre</label>
+          <input type="text" class="form-control" name="segundoNombre"/>
+        </div>
+        <div class="form-group">
+          <label>👤 Primer Apellido</label>
+          <input type="text" class="form-control" name="primerApellido" required/>
+        </div>
+        <div class="form-group">
+          <label>👤 Segundo Apellido</label>
+          <input type="text" class="form-control" name="segundoApellido"/>
+        </div>
+        <div class="form-group">
+          <label>✉ Correo Electrónico</label>
+          <input type="email" class="form-control" name="correo" required/>
+        </div>
+        <div class="form-group">
+          <label>📞 Teléfono</label>
+          <input type="text" class="form-control" name="telefono"/>
+        </div>
+        <div class="form-group">
+          <label>🏫 Área Asignada</label>
+          <input type="text" class="form-control" name="areaAsignada" placeholder="Ej: Ingeniería de Sistemas"/>
+        </div>
+        <div class="form-group">
+          <label>🔒 Contraseña</label>
+          <input type="password" class="form-control" name="password" required/>
+        </div>
+      </div>
+      <div style="margin-top:1.2rem;">
+        <button type="submit" class="btn btn-success">✅ Crear Coordinador</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Lista de Coordinadores -->
+  <div class="card">
+    <div class="card-header">📋 Lista de Coordinadores</div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Documento</th><th>Nombre Completo</th>
+            <th>Correo</th><th>Área</th><th>Estado</th><th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="c : ${coordinadores}">
+            <td th:text="${c.id}"></td>
+            <td th:text="'CC ' + ${c.numeroDocumento}"></td>
+            <td th:text="${c.nombreCompleto}"></td>
+            <td th:text="${c.correo}"></td>
+            <td th:text="${c.areaAsignada}"></td>
+            <td>
+              <span th:class="${c.activo} ? 'badge badge-activo' : 'badge badge-inactivo'"
+                    th:text="${c.activo} ? 'Activo' : 'Inactivo'"></span>
+            </td>
+            <td>
+              <form th:if="${c.activo}" th:action="@{/admin/coordinador/desactivar/{id}(id=${c.id})}"
+                    method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger btn-sm">🚫 Desactivar</button>
+              </form>
+              <form th:if="${!c.activo}" th:action="@{/admin/coordinador/activar/{id}(id=${c.id})}"
+                    method="post" style="display:inline;">
+                <button type="submit" class="btn btn-success btn-sm">✅ Activar</button>
+              </form>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(coordinadores)}">
+            <td colspan="7" style="text-align:center;color:#999;padding:1.5rem;">
+              No hay coordinadores registrados.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>SaberPro UTS © 2026 — Sistema de Gestión Académica</footer>
+</body>
+</html>

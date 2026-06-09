@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Panel Coordinador — SaberPro UTS</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand"><span>🎓 SaberPro UTS</span></div>
+  <div class="navbar-user">
+    <span>👩‍💼 <span th:text="${coordinador.nombreCompleto}"></span></span>
+    <span style="opacity:.6;font-size:.8rem;" th:text="'🏫 ' + ${coordinador.areaAsignada}"></span>
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+      <button type="submit" class="btn-logout">↩ Cerrar sesión</button>
+    </form>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Perfil -->
+  <div class="profile-header">
+    <div class="profile-avatar">👩‍💼</div>
+    <div>
+      <h2 th:text="${coordinador.nombreCompleto}"></h2>
+      <p>🏫 Área: <strong th:text="${coordinador.areaAsignada}"></strong></p>
+      <small th:text="'✉ ' + ${coordinador.correo}"></small>
+    </div>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="num" th:text="${totalEstudiantes}">0</div>
+      <div class="label">Total Estudiantes</div>
+    </div>
+    <div class="stat-card verde">
+      <div class="num" th:text="${conResultados}">0</div>
+      <div class="label">Con Resultados</div>
+    </div>
+    <div class="stat-card naranja">
+      <div class="num" th:text="${sinResultados}">0</div>
+      <div class="label">Sin Resultados</div>
+    </div>
+  </div>
+
+  <!-- Módulos -->
+  <div class="card">
+    <div class="card-header">☰ Opciones de Gestión</div>
+    <div class="module-grid">
+      <a th:href="@{/coordinador/alumnos}" class="module-card">
+        <div class="icon">👥</div>
+        <span>Gestión de Alumnos</span>
+        <small>CRUD completo</small>
+      </a>
+      <a th:href="@{/coordinador/informe/general}" class="module-card">
+        <div class="icon">📄</div>
+        <span>Informe General</span>
+        <small>Lista de alumnos</small>
+      </a>
+      <a th:href="@{/coordinador/informe/detallado}" class="module-card">
+        <div class="icon">📊</div>
+        <span>Informe Detallado</span>
+        <small>Por programa</small>
+      </a>
+      <a th:href="@{/coordinador/informe/beneficios}" class="module-card">
+        <div class="icon">🎁</div>
+        <span>Informe de Beneficios</span>
+        <small>Becas y exoneraciones</small>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<footer>SaberPro UTS © 2026 — Sistema de Gestión Académica</footer>
+</body>
+</html>

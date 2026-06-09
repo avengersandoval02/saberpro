@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Informe de Beneficios — SaberPro UTS</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span>🎓 SaberPro UTS</span></div>
+  <div class="navbar-user">
+    <a th:href="@{/coordinador/dashboard}" class="btn-logout">← Panel</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div style="background:var(--rojo);color:white;border-radius:var(--radio);padding:1.5rem;margin-bottom:1.5rem;text-align:center;">
+    <div style="font-size:2rem;margin-bottom:.5rem;">🎁</div>
+    <h2>Informe de Beneficios Académicos</h2>
+    <p style="opacity:.85;margin-top:.3rem;" th:text="'Coordinador: ' + ${coordinador.nombreCompleto}"></p>
+    <p style="opacity:.7;font-size:.85rem;" th:text="'Fecha: ' + ${fechaHoy}"></p>
+  </div>
+
+  <div style="display:flex;gap:.75rem;margin-bottom:1rem;">
+    <button onclick="window.print()" class="btn btn-warning">🖨 Imprimir</button>
+    <a th:href="@{/coordinador/dashboard}" class="btn btn-secondary">← Volver</a>
+  </div>
+
+  <div class="card">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Estudiante</th><th>Programa</th><th>Puntaje Global</th><th>Nivel</th>
+            <th>Beca Grado</th><th>Nota Trabajo Grado</th><th>Vigencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="r : ${beneficiados}">
+            <td th:text="${r.estudiante.nombreCompleto}"></td>
+            <td th:text="${r.estudiante.programa}"></td>
+            <td style="text-align:center;font-weight:700;" th:text="${r.puntajeGlobal}"></td>
+            <td>
+              <span th:class="${r.nivelGlobal == 'Superior'} ? 'badge badge-superior' : 'badge badge-nivel4'"
+                    th:text="${r.nivelGlobal}"></span>
+            </td>
+            <td style="text-align:center;font-weight:700;color:var(--verde);"
+                th:text="${r.becaDerechosGrado} + '%'"></td>
+            <td style="text-align:center;font-weight:700;"
+                th:text="${r.notaTrabajoGrado != null ? r.notaTrabajoGrado + ' / 5.0' : '-'}"></td>
+            <td th:text="${r.vigenciaBeneficio}"></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(beneficiados)}">
+            <td colspan="7" style="text-align:center;color:#999;padding:2rem;">
+              Ningún estudiante con beneficios activos.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<footer>SaberPro UTS © 2026</footer>
+</body>
+</html>

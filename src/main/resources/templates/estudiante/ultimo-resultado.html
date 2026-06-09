@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Mi Último Resultado — SaberPro UTS</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span>🎓 SaberPro UTS</span></div>
+  <div class="navbar-user"><a th:href="@{/estudiante/dashboard}" class="btn-logout">← Inicio</a></div>
+</nav>
+
+<div class="container" style="max-width:700px;">
+  <div style="background:var(--rojo);color:white;border-radius:var(--radio);padding:1rem 1.5rem;margin-bottom:1.5rem;text-align:center;">
+    <h2>⭐ Mi Último Resultado Saber Pro</h2>
+  </div>
+
+  <div th:if="${resultado}">
+    <!-- Puntaje global -->
+    <div class="puntaje-card">
+      <div style="font-size:.95rem;opacity:.8;margin-bottom:.4rem;">🏆 Puntaje Global</div>
+      <div class="puntaje-num" th:text="${resultado.puntajeGlobal}"></div>
+      <div class="nivel-badge" th:text="${resultado.nivelGlobal}"></div>
+      <div style="opacity:.7;font-size:.82rem;margin-top:.6rem;"
+           th:text="'📆 Fecha del examen: ' + ${resultado.fechaExamen}"></div>
+    </div>
+
+    <!-- Módulos comunes -->
+    <div class="card">
+      <div class="card-header">📚 Módulos Comunes</div>
+      <div class="competencias-grid">
+        <div class="competencia-card" th:if="${resultado.comunicacionEscrita}">
+          <div class="comp-nombre">✏ Comunicación Escrita</div>
+          <div class="comp-puntaje" th:text="${resultado.comunicacionEscrita}"></div>
+          <div class="comp-nivel" th:text="${resultado.comunicacionEscritaNivel}"></div>
+        </div>
+        <div class="competencia-card" th:if="${resultado.razonamientoCuantitativo}">
+          <div class="comp-nombre">📐 Raz. Cuantitativo</div>
+          <div class="comp-puntaje" th:text="${resultado.razonamientoCuantitativo}"></div>
+          <div class="comp-nivel" th:text="${resultado.razonamientoCuantitativoNivel}"></div>
+        </div>
+        <div class="competencia-card" th:if="${resultado.lecturaCritica}">
+          <div class="comp-nombre">📖 Lectura Crítica</div>
+          <div class="comp-puntaje" th:text="${resultado.lecturaCritica}"></div>
+          <div class="comp-nivel" th:text="${resultado.lecturaCriticaNivel}"></div>
+        </div>
+        <div class="competencia-card" th:if="${resultado.competenciasCiudadanas}">
+          <div class="comp-nombre">🤝 Comp. Ciudadanas</div>
+          <div class="comp-puntaje" th:text="${resultado.competenciasCiudadanas}"></div>
+          <div class="comp-nivel" th:text="${resultado.competenciasCiudadanasNivel}"></div>
+        </div>
+        <div class="competencia-card" th:if="${resultado.ingles}">
+          <div class="comp-nombre">🌎 Inglés</div>
+          <div class="comp-puntaje" th:text="${resultado.ingles}"></div>
+          <div class="comp-nivel" th:text="${resultado.inglesNivel}"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Módulos específicos -->
+    <div class="card" th:if="${resultado.formulacionProyectos != null or resultado.disenoSoftware != null}">
+      <div class="card-header">💻 Módulos Específicos</div>
+      <div class="competencias-grid">
+        <div class="competencia-card" th:if="${resultado.formulacionProyectos}">
+          <div class="comp-nombre">🚀 Formulación Proyectos</div>
+          <div class="comp-puntaje" th:text="${resultado.formulacionProyectos}"></div>
+          <div class="comp-nivel" th:text="${resultado.formulacionProyectosNivel}"></div>
+        </div>
+        <div class="competencia-card" th:if="${resultado.pensamientoCientifico}">
+          <div class="comp-nombre">🔬 Pensamiento Científico</div>
+          <div class="comp-puntaje" th:text="${resultado.pensamientoCientifico}"></div>
+          <div class="comp-nivel" th:text="${resultado.pensamientoCientificoNivel}"></div>
+        </div>
+        <div class="competencia-card" th:if="${resultado.disenoSoftware}">
+          <div class="comp-nombre">💾 Diseño de Software</div>
+          <div class="comp-puntaje" th:text="${resultado.disenoSoftware}"></div>
+          <div class="comp-nivel" th:text="${resultado.disenoSoftwareNivel}"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:if="${resultado == null}"
+       style="background:var(--arena);border-radius:var(--radio);padding:2rem;text-align:center;color:#888;">
+    📋 Aún no tienes resultados registrados.
+  </div>
+
+  <a th:href="@{/estudiante/dashboard}" class="btn btn-secondary">← Volver al Inicio</a>
+</div>
+<footer>SaberPro UTS © 2026</footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Beneficios Académicos — SaberPro UTS</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"/></head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span>🎓 SaberPro UTS</span></div>
+  <div class="navbar-user"><a th:href="@{/estudiante/dashboard}" class="btn-logout">← Inicio</a></div>
+</nav>
+<div class="container" style="max-width:600px;">
+  <div style="background:var(--rojo);color:white;border-radius:var(--radio);padding:1rem 1.5rem;margin-bottom:1.5rem;text-align:center;">
+    <h2>🎁 Beneficios Académicos</h2>
+  </div>
+
+  <div th:if="${resultado != null and resultado.becaDerechosGrado != null and resultado.becaDerechosGrado > 0}">
+    <div class="beneficio-card">
+      <div style="font-size:2.5rem;margin-bottom:.5rem;">🏆</div>
+      <h3>¡FELICITACIONES!</h3>
+      <p style="opacity:.85;margin-bottom:.3rem;"
+         th:text="'Nivel ' + ${resultado.nivelGlobal} + ' — Puntaje: ' + ${resultado.puntajeGlobal}"></p>
+      <div class="beneficio-items">
+        <div class="beneficio-item">
+          <div style="font-size:1.1rem;opacity:.8;margin-bottom:.3rem;">📄 Exoneración de Trabajo de Grado</div>
+          <div class="val" th:text="${resultado.notaTrabajoGrado} + ' / 5.0'"></div>
+          <div class="lbl">Nota asignada</div>
+        </div>
+        <div class="beneficio-item">
+          <div style="font-size:1.1rem;opacity:.8;margin-bottom:.3rem;">🎓 Beca Derechos de Grado</div>
+          <div class="val" th:text="${resultado.becaDerechosGrado} + '%'"></div>
+          <div class="lbl">Descuento</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:8px;padding:.7rem;margin-top:1rem;font-size:.88rem;">
+        📆 Vigencia: hasta <strong th:text="${resultado.vigenciaBeneficio}"></strong>
+      </div>
+    </div>
+  </div>
+
+  <div th:if="${resultado == null or resultado.becaDerechosGrado == null or resultado.becaDerechosGrado == 0}"
+       style="background:var(--arena);border-radius:var(--radio);padding:2rem;text-align:center;color:#888;">
+    <div style="font-size:2rem;margin-bottom:.5rem;">📋</div>
+    <p th:if="${resultado == null}">Aún no tienes resultados registrados.</p>
+    <p th:if="${resultado != null}">
+      Tu puntaje de <strong th:text="${resultado.puntajeGlobal}"></strong> puntos
+      (<span th:text="${resultado.nivelGlobal}"></span>) no alcanza el mínimo para beneficios.
+      Se requiere un puntaje de 126 o superior.
+    </p>
+  </div>
+
+  <!-- Tabla de referencia -->
+  <div class="card" style="margin-top:1.5rem;">
+    <div class="card-header">ℹ Criterios de Beneficio</div>
+    <table>
+      <thead><tr><th>Rango</th><th>Nivel</th><th>Beca</th><th>Nota TG</th></tr></thead>
+      <tbody>
+        <tr><td>>241</td><td><span class="badge badge-superior">Superior</span></td><td>100%</td><td>5.0</td></tr>
+        <tr><td>191–240</td><td><span class="badge badge-nivel4">Nivel 4</span></td><td>75%</td><td>4.5</td></tr>
+        <tr><td>156–190</td><td><span class="badge badge-nivel3">Nivel 3</span></td><td>50%</td><td>4.0</td></tr>
+        <tr><td>126–155</td><td><span class="badge badge-nivel2">Nivel 2</span></td><td>25%</td><td>3.5</td></tr>
+        <tr><td>0–125</td><td><span class="badge badge-nivel1">Nivel 1</span></td><td>0%</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <a th:href="@{/estudiante/dashboard}" class="btn btn-secondary" style="margin-top:1rem;">← Volver al Inicio</a>
+</div>
+<footer>SaberPro UTS © 2026</footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SaberPro UTS — Iniciar Sesión</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="login-page">
+
+  <!-- Panel izquierdo rojo -->
+  <div class="login-left">
+    <div style="font-size:4rem;margin-bottom:.5rem;">🎓</div>
+    <div class="logo">UTS</div>
+    <p class="sub">Unidades Tecnológicas de Santander</p>
+    <div style="width:60px;height:3px;background:#C9A84C;margin:1.2rem auto;"></div>
+    <h2 style="font-size:1.5rem;font-weight:700;">Saber Pro</h2>
+    <p class="desc">Sistema de Gestión Académica para el seguimiento de resultados Saber Pro.</p>
+  </div>
+
+  <!-- Panel derecho -->
+  <div class="login-right">
+    <div class="login-box">
+      <h1>Iniciar Sesión</h1>
+      <p>Ingresa tus credenciales para continuar</p>
+
+      <!-- Alertas -->
+      <div th:if="${error}" class="alert alert-error">
+        ⚠ <span th:text="${error}"></span>
+      </div>
+      <div th:if="${mensaje}" class="alert alert-success">
+        ✅ <span th:text="${mensaje}"></span>
+      </div>
+
+      <!-- Formulario -->
+      <form th:action="@{/login}" method="post">
+        <div class="form-group" style="margin-bottom:1rem;">
+          <label>✉ Usuario o Correo</label>
+          <input type="text" name="username" class="form-control"
+                 placeholder="correo@saberpro.edu.co" required/>
+        </div>
+        <div class="form-group" style="margin-bottom:1.5rem;">
+          <label>🔒 Contraseña</label>
+          <input type="password" name="password" class="form-control"
+                 placeholder="••••••••" required/>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          Iniciar Sesión →
+        </button>
+      </form>
+
+      <!-- Credenciales de prueba -->
+      <div class="credenciales">
+        <h4>🔑 Credenciales de prueba:</h4>
+        <div class="credencial-item">
+          <strong>Administrador</strong><br/>
+          Usuario: admin@saberpro.edu.co<br/>
+          Contraseña: admin123
+        </div>
+        <div class="credencial-item">
+          <strong>Coordinador</strong><br/>
+          Usuario: coordinador@saberpro.edu.co<br/>
+          Contraseña: admin123
+        </div>
+        <div class="credencial-item">
+          <strong>Estudiante</strong><br/>
+          Usuario: estudiante1@saberpro.edu.co<br/>
+          Contraseña: 1098765432
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

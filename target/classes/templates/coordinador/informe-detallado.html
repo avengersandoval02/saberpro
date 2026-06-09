@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Informe Detallado — SaberPro UTS</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span>🎓 SaberPro UTS</span></div>
+  <div class="navbar-user">
+    <a th:href="@{/coordinador/dashboard}" class="btn-logout">← Panel</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div style="background:var(--rojo);color:white;border-radius:var(--radio);padding:1.5rem;margin-bottom:1.5rem;text-align:center;">
+    <div style="font-size:2rem;margin-bottom:.5rem;">📊</div>
+    <h2>Informe Detallado de Resultados Saber Pro</h2>
+    <p style="opacity:.85;margin-top:.3rem;" th:text="'Coordinador: ' + ${coordinador.nombreCompleto}"></p>
+    <p style="opacity:.7;font-size:.85rem;" th:text="'Fecha: ' + ${fechaHoy}"></p>
+  </div>
+
+  <!-- Filtro -->
+  <div class="card">
+    <form th:action="@{/coordinador/informe/detallado}" method="get" style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;">
+      <div class="form-group" style="flex:1;min-width:200px;">
+        <label>🎓 Filtrar por Programa</label>
+        <input type="text" class="form-control" name="programa"
+               th:value="${programaFiltro}" placeholder="-- Todos los programas --"/>
+      </div>
+      <button type="submit" class="btn btn-primary">🔍 Filtrar</button>
+      <a th:href="@{/coordinador/informe/detallado}" class="btn btn-secondary">✕ Limpiar</a>
+    </form>
+  </div>
+
+  <!-- Botones -->
+  <div style="display:flex;gap:.75rem;margin-bottom:1rem;">
+    <button onclick="window.print()" class="btn btn-warning">🖨 Imprimir</button>
+    <a th:href="@{/coordinador/dashboard}" class="btn btn-secondary">← Volver</a>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Documento</th><th>Estudiante</th><th>Programa</th>
+            <th>Puntaje Global</th><th>Nivel</th>
+            <th>Com. Escrita</th><th>Raz. Cuant.</th><th>Lec. Crítica</th>
+            <th>Comp. Ciu.</th><th>Inglés</th><th>Fecha Examen</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="r : ${resultados}">
+            <td th:text="${r.estudiante.numeroDocumento}"></td>
+            <td th:text="${r.estudiante.nombreCompleto}"></td>
+            <td th:text="${r.estudiante.programa}"></td>
+            <td style="text-align:center;font-weight:700;"
+                th:text="${r.puntajeGlobal}"></td>
+            <td>
+              <span th:class="${r.nivelGlobal == 'Superior'} ? 'badge badge-superior' :
+                              (${r.nivelGlobal == 'Nivel 4'}  ? 'badge badge-nivel4' :
+                              (${r.nivelGlobal == 'Nivel 3'}  ? 'badge badge-nivel3' :
+                              (${r.nivelGlobal == 'Nivel 2'}  ? 'badge badge-nivel2' : 'badge badge-nivel1')))"
+                    th:text="${r.nivelGlobal}"></span>
+            </td>
+            <td th:text="${r.comunicacionEscrita != null ? r.comunicacionEscrita + ' (' + r.comunicacionEscritaNivel + ')' : '-'}"></td>
+            <td th:text="${r.razonamientoCuantitativo != null ? r.razonamientoCuantitativo + ' (' + r.razonamientoCuantitativoNivel + ')' : '-'}"></td>
+            <td th:text="${r.lecturaCritica != null ? r.lecturaCritica + ' (' + r.lecturaCriticaNivel + ')' : '-'}"></td>
+            <td th:text="${r.competenciasCiudadanas != null ? r.competenciasCiudadanas + ' (' + r.competenciasCiudadanasNivel + ')' : '-'}"></td>
+            <td th:text="${r.ingles != null ? r.ingles + ' (' + r.inglesNivel + ')' : '-'}"></td>
+            <td th:text="${r.fechaExamen}"></td>
+            <td>
+              <span style="font-size:.8rem;color:var(--verde);font-weight:700;"
+                    th:if="${r.becaDerechosGrado != null and r.becaDerechosGrado > 0}"
+                    th:text="'🎁 ' + ${r.becaDerechosGrado} + '%'"></span>
+              <span th:if="${r.becaDerechosGrado == null or r.becaDerechosGrado == 0}"
+                    style="color:#aaa;font-size:.8rem;">Sin beneficio</span>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(resultados)}">
+            <td colspan="12" style="text-align:center;color:#999;padding:2rem;">Sin resultados registrados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<footer>SaberPro UTS © 2026</footer>
+</body>
+</html>

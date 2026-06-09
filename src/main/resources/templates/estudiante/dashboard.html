@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Portal Estudiante — SaberPro UTS</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span>🎓 SaberPro UTS</span></div>
+  <div class="navbar-user">
+    <span>🎓 <span th:text="${estudiante.primerNombre}"></span></span>
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+      <button type="submit" class="btn-logout">↩ Cerrar sesión</button>
+    </form>
+  </div>
+</nav>
+
+<div class="container" style="max-width:700px;">
+
+  <!-- Perfil -->
+  <div class="profile-header">
+    <div class="profile-avatar">🎓</div>
+    <div>
+      <h2 th:text="${estudiante.nombreCompleto}"></h2>
+      <p th:text="'✉ ' + ${estudiante.correo}"></p>
+    </div>
+  </div>
+
+  <!-- Info académica -->
+  <div class="card" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;text-align:center;">
+    <div>
+      <p style="font-size:.75rem;color:var(--rojo);font-weight:700;text-transform:uppercase;">🎓 Programa</p>
+      <p style="font-weight:600;" th:text="${estudiante.programa}"></p>
+    </div>
+    <div>
+      <p style="font-size:.75rem;color:var(--rojo);font-weight:700;text-transform:uppercase;">📅 Semestre</p>
+      <p style="font-weight:600;" th:text="${estudiante.semestre}"></p>
+    </div>
+    <div>
+      <p style="font-size:.75rem;color:var(--rojo);font-weight:700;text-transform:uppercase;"># Registro</p>
+      <p style="font-weight:600;" th:text="${estudiante.numeroRegistro ?: 'N/A'}"></p>
+    </div>
+  </div>
+
+  <!-- Módulos -->
+  <div class="card">
+    <div class="card-header">☰ Mis Opciones</div>
+    <div class="module-grid">
+      <a th:href="@{/estudiante/datos}" class="module-card">
+        <div class="icon">👤</div>
+        <span>Mis Datos Personales</span>
+        <small>Ver perfil completo</small>
+      </a>
+      <a th:href="@{/estudiante/resultado/ultimo}" class="module-card">
+        <div class="icon">⭐</div>
+        <span>Mi Último Resultado</span>
+        <small>Resultado reciente</small>
+      </a>
+      <a th:href="@{/estudiante/resultado/todos}" class="module-card">
+        <div class="icon">📊</div>
+        <span>Todos mis Resultados</span>
+        <small>Historial completo</small>
+      </a>
+      <a th:href="@{/estudiante/beneficios}" class="module-card">
+        <div class="icon">🎁</div>
+        <span>Beneficios Obtenidos</span>
+        <small>Becas y exoneraciones</small>
+      </a>
+    </div>
+  </div>
+
+  <!-- Último puntaje -->
+  <div th:if="${ultimoResultado}" class="puntaje-card">
+    <div style="font-size:1rem;opacity:.8;margin-bottom:.5rem;">🏆 Tu último puntaje global</div>
+    <div class="puntaje-num" th:text="${ultimoResultado.puntajeGlobal}"></div>
+    <div class="nivel-badge" th:text="${ultimoResultado.nivelGlobal}"></div>
+  </div>
+
+  <div th:if="${ultimoResultado == null}"
+       style="background:var(--arena);border-radius:var(--radio);padding:1.5rem;text-align:center;color:#888;">
+    📋 Aún no tienes resultados registrados. Tu coordinador los ingresará pronto.
+  </div>
+
+  <!-- Cerrar sesión -->
+  <div style="text-align:center;margin-top:1rem;">
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" class="btn btn-danger">↩ Cerrar Sesión</button>
+    </form>
+  </div>
+
+</div>
+<footer>SaberPro UTS © 2026</footer>
+</body>
+</html>

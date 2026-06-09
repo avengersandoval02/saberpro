@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Calificar Estudiante — SaberPro UTS</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span>🎓 SaberPro UTS</span></div>
+  <div class="navbar-user">
+    <a th:href="@{/coordinador/alumnos}" class="btn-logout">← Volver</a>
+  </div>
+</nav>
+
+<div class="container" style="max-width:800px;">
+  <div class="card">
+    <div class="card-header">⭐ Ingresar Resultado Saber Pro</div>
+
+    <div class="profile-header" style="margin-bottom:1.5rem;">
+      <div class="profile-avatar">🎓</div>
+      <div>
+        <h2 th:text="${estudiante.nombreCompleto}"></h2>
+        <p th:text="'Programa: ' + ${estudiante.programa}"></p>
+        <small th:text="'Registro: ' + ${estudiante.numeroRegistro}"></small>
+      </div>
+    </div>
+
+    <form th:action="@{/coordinador/alumnos/calificar/{id}(id=${estudiante.id})}" method="post">
+
+      <div class="form-grid" style="margin-bottom:1rem;">
+        <div class="form-group">
+          <label>📆 Fecha del Examen</label>
+          <input type="date" class="form-control" name="fechaExamen" required/>
+        </div>
+        <div class="form-group">
+          <label>🏆 Puntaje Global</label>
+          <input type="number" step="0.01" class="form-control" name="puntajeGlobal"
+                 placeholder="Ej: 165.0" min="0" max="300" required/>
+        </div>
+      </div>
+
+      <h4 style="color:var(--rojo);margin-bottom:.8rem;border-bottom:2px solid var(--gris-claro);padding-bottom:.4rem;">
+        📚 Módulos Comunes
+      </h4>
+      <div class="form-grid" style="margin-bottom:1.2rem;">
+        <div class="form-group">
+          <label>✏ Comunicación Escrita</label>
+          <input type="number" step="0.01" class="form-control" name="comunicacionEscrita" min="0" max="300"/>
+        </div>
+        <div class="form-group">
+          <label>📐 Razonamiento Cuantitativo</label>
+          <input type="number" step="0.01" class="form-control" name="razonamientoCuantitativo" min="0" max="300"/>
+        </div>
+        <div class="form-group">
+          <label>📖 Lectura Crítica</label>
+          <input type="number" step="0.01" class="form-control" name="lecturaCritica" min="0" max="300"/>
+        </div>
+        <div class="form-group">
+          <label>🤝 Competencias Ciudadanas</label>
+          <input type="number" step="0.01" class="form-control" name="competenciasCiudadanas" min="0" max="300"/>
+        </div>
+        <div class="form-group">
+          <label>🌎 Inglés</label>
+          <input type="number" step="0.01" class="form-control" name="ingles" min="0" max="300"/>
+        </div>
+        <div class="form-group">
+          <label>🔤 Nivel Inglés</label>
+          <select class="form-control" name="inglesNivel">
+            <option value="">-- Sin dato --</option>
+            <option>A0</option><option>A1</option><option>A2</option>
+            <option>B1</option><option>B2</option><option>C1</option>
+          </select>
+        </div>
+      </div>
+
+      <h4 style="color:var(--rojo);margin-bottom:.8rem;border-bottom:2px solid var(--gris-claro);padding-bottom:.4rem;">
+        💻 Módulos Específicos (Ingeniería)
+      </h4>
+      <div class="form-grid" style="margin-bottom:1.2rem;">
+        <div class="form-group">
+          <label>🚀 Formulación de Proyectos</label>
+          <input type="number" step="0.01" class="form-control" name="formulacionProyectos" min="0" max="300"/>
+        </div>
+        <div class="form-group">
+          <label>🔬 Pensamiento Científico</label>
+          <input type="number" step="0.01" class="form-control" name="pensamientoCientifico" min="0" max="300"/>
+        </div>
+        <div class="form-group">
+          <label>💾 Diseño de Software</label>
+          <input type="number" step="0.01" class="form-control" name="disenoSoftware" min="0" max="300"/>
+        </div>
+      </div>
+
+      <div style="background:var(--arena);border-radius:8px;padding:.9rem;margin-bottom:1.2rem;font-size:.85rem;">
+        ℹ️ Los beneficios académicos (beca de derechos de grado y nota de trabajo de grado)
+        serán calculados automáticamente según el puntaje global ingresado.
+      </div>
+
+      <div style="display:flex;gap:1rem;">
+        <a th:href="@{/coordinador/alumnos}" class="btn btn-secondary">✕ Cancelar</a>
+        <button type="submit" class="btn btn-success">💾 Guardar Resultado</button>
+      </div>
+    </form>
+  </div>
+</div>
+<footer>SaberPro UTS © 2026</footer>
+</body>
+</html>

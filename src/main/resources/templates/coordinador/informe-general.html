@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Informe General — SaberPro UTS</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <div class="navbar-brand"><span>🎓 SaberPro UTS</span></div>
+  <div class="navbar-user">
+    <a th:href="@{/coordinador/dashboard}" class="btn-logout">← Panel</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Encabezado del informe -->
+  <div style="background:var(--rojo);color:white;border-radius:var(--radio);padding:1.5rem;margin-bottom:1.5rem;text-align:center;">
+    <div style="font-size:2rem;margin-bottom:.5rem;">📄</div>
+    <h2 style="font-size:1.4rem;margin-bottom:.4rem;">Informe General de Alumnos</h2>
+    <p style="opacity:.85;font-size:.9rem;" th:text="'Coordinador: ' + ${coordinador.nombreCompleto}"></p>
+    <p style="opacity:.7;font-size:.85rem;" th:text="'Área: ' + ${coordinador.areaAsignada}"></p>
+    <p style="opacity:.7;font-size:.82rem;" th:text="'Fecha: ' + ${fechaHoy}"></p>
+  </div>
+
+  <!-- Botones -->
+  <div style="display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap;">
+    <button onclick="window.print()" class="btn btn-warning">🖨 Imprimir</button>
+    <a th:href="@{/coordinador/dashboard}" class="btn btn-secondary">← Volver al Panel</a>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Documento</th><th>Nombre Completo</th>
+            <th>Programa</th><th>Semestre</th><th>Nº Registro</th>
+            <th>Correo</th><th>Estado</th><th>Resultados</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="est, iter : ${estudiantes}">
+            <td th:text="${iter.count}"></td>
+            <td th:text="${est.numeroDocumento}"></td>
+            <td th:text="${est.nombreCompleto}"></td>
+            <td th:text="${est.programa}"></td>
+            <td th:text="${est.semestre}"></td>
+            <td th:text="${est.numeroRegistro ?: '-'}"></td>
+            <td th:text="${est.correo}"></td>
+            <td>
+              <span th:class="${est.activo} ? 'badge badge-activo' : 'badge badge-inactivo'"
+                    th:text="${est.activo} ? 'Activo' : 'Inactivo'"></span>
+            </td>
+            <td>
+              <span class="badge badge-nivel3"
+                    th:text="${est.resultados != null ? #lists.size(est.resultados) : 0}"></span>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(estudiantes)}">
+            <td colspan="9" style="text-align:center;color:#999;padding:2rem;">Sin estudiantes registrados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<footer>SaberPro UTS © 2026</footer>
+</body>
+</html>
